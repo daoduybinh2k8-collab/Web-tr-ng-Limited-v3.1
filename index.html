@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>THPT Cửa Ông</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #fffafc;
+    color: #444;
+}
+
+/* HEADER */
+header {
+    background: #f8a5c2;
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.menu-icon {
+    font-size: 28px;
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+/* MENU */
+.sidebar {
+    position: fixed;
+    left: -250px;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background: #f8a5c2;
+    transition: 0.3s;
+    padding-top: 60px;
+    z-index: 2;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    padding: 15px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #f78fb3;
+}
+
+#overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    z-index: 1;
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    height: 400px;
+    background: url('at.jpg.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.35);
+}
+
+.hero-text {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.hero-text p {
+    font-size: 20px;
+}
+
+/* FADE */
+.fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* CONTAINER */
+.container {
+    padding: 20px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(248,165,194,0.15);
+}
+
+/* TITLE */
+h2 {
+    color: #e84393;
+}
+
+/* IMG */
+.img-box img {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+    transition: 0.5s;
+}
+
+.img-box img:hover {
+    transform: scale(1.03);
+}
+
+/* GALLERY */
+.gallery{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.image-box{
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    background: white;
+}
+
+.image-box img{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: 0.4s;
+}
+
+.image-box:hover img{
+    transform: scale(1.05);
+}
+
+.description{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(248,143,179,0.9);
+    color: white;
+    padding: 12px;
+    text-align: center;
+    transform: translateY(100%);
+    transition: 0.4s;
+    font-size: 14px;
+}
+
+.image-box:hover .description{
+    transform: translateY(0);
+}
+
+/* FOOTER */
+footer {
+    background: #f8a5c2;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="overlay" onclick="closeMenu()"></div>
+
+<!-- MENU -->
+<div class="sidebar" id="menu">
+    <a href="#">Trang chủ</a>
+    <a href="#lichsu" onclick="closeMenu()">Lịch sử</a>
+    <a href="#chatluong" onclick="closeMenu()">Chất lượng</a>
+    <a href="#hoatdong" onclick="closeMenu()">Hoạt động</a>
+    <a href="#tuyensinh" onclick="closeMenu()">Tuyển sinh</a>
+    <a href="#giaovien" onclick="closeMenu()">Giáo viên</a>
+    <a href="#lienhe" onclick="closeMenu()">Liên hệ</a>
+</div>
+
+<!-- HEADER -->
+<header>
+    <span class="menu-icon" onclick="toggleMenu()">☰</span>
+    <h2>THPT Cửa Ông</h2>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-text">
+        <h1>Trường THPT Cửa Ông</h1>
+        <p>Rèn đức - luyện tài, Vì ngày mai lập nghiệp</p>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- LỊCH SỬ -->
+<div class="section fade" id="lichsu">
+    <h2>Lịch sử hình thành</h2>
+
+    <p>
+        Năm học 1973 - 1974, lớp cấp ba đầu tiên với hơn 30 học sinh được hình thành 
+        tại trường cấp II Cửa Ông.
+    </p>
+
+    <p>
+        Tháng 9/1974, thầy Nguyễn Hồng Duy cùng một số thầy cô giáo đã xây dựng 
+        phân hiệu cấp III Cửa Ông.
+    </p>
+</div>
+
+<!-- CHẤT LƯỢNG -->
+<div class="section fade" id="chatluong">
+    <h2>Chất lượng giảng dạy</h2>
+
+    <p>
+        Trường THPT Cửa Ông luôn duy trì chất lượng giáo dục ổn định và không ngừng nâng cao.
+    </p>
+
+    <p>
+        Đội ngũ giáo viên tận tâm, giàu kinh nghiệm và luôn đồng hành cùng học sinh.
+    </p>
+</div>
+
+<!-- HOẠT ĐỘNG -->
+<div class="section fade" id="hoatdong">
+
+    <h2>Hoạt động</h2>
+
+    <p>
+        Nhà trường tổ chức nhiều hoạt động ngoại khóa, văn nghệ và thể thao.
+    </p>
+
+    <div class="gallery">
+
+        <div class="image-box">
+            <img src="ahd1.jpg.jpg" alt="">
+            <div class="description">Hoạt động ngoại khóa</div>
+        </div>
+
+        <div class="image-box">
+            <img src="ahd3.jpg.jpg" alt="">
+            <div class="description">Chương trình dịp Tết</div>
+        </div>
+
+        <div class="image-box">
+            <img src="ahd4.jpg.jpg" alt="">
+            <div class="description">Ngoại khóa theo chủ đề</div>
+        </div>
+
+        <div class="image-box">
+            <img src="ahd5.jpg.jpg" alt="">
+            <div class="description">Văn nghệ 20/11</div>
+        </div>
+
+        <div class="image-box">
+            <img src="ahd6.jpg.jpg" alt="">
+            <div class="description">Giáo dục quốc phòng</div>
+        </div>
+
+        <div class="image-box">
+            <img src="ahd7.jpg.jpg" alt="">
+            <div class="description">Giải bóng đá học sinh</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- TUYỂN SINH -->
+<div class="section fade" id="tuyensinh">
+    <h2>Tuyển sinh</h2>
+
+    <p>
+        Trường tuyển sinh hàng năm theo quy định của Sở Giáo dục và Đào tạo.
+    </p>
+</div>
+
+<!-- GIÁO VIÊN -->
+<div class="section fade" id="giaovien">
+    <h2>Giáo viên</h2>
+
+    <p>
+        Đội ngũ giáo viên có trình độ chuyên môn cao và luôn đổi mới phương pháp giảng dạy.
+    </p>
+</div>
+
+<!-- LIÊN HỆ -->
+<div class="section fade" id="lienhe">
+    <h2>Liên hệ</h2>
+
+    <p>Email: c3cuaong.quangninh@moet.edu.vn</p>
+    <p>Điện thoại: 0123 xxx xxx</p>
+    <p>Địa chỉ: Phường Cửa Ông, tỉnh Quảng Ninh</p>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 THPT Cửa Ông</p>
+    <p>by Wkis</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    let menu = document.getElementById("menu");
+    let overlay = document.getElementById("overlay");
+
+    if (menu.style.left === "0px") {
+        menu.style.left = "-250px";
+        overlay.style.display = "none";
+    } else {
+        menu.style.left = "0px";
+        overlay.style.display = "block";
+    }
+}
+
+function closeMenu() {
+    document.getElementById("menu").style.left = "-250px";
+    document.getElementById("overlay").style.display = "none";
+}
+
+const faders = document.querySelectorAll('.fade');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+        }
+    });
+});
+
+faders.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
